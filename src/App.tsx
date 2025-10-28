@@ -4,6 +4,7 @@ import ImageCapture from './components/ImageCapture';
 import DiagnosisResult from './components/DiagnosisResult';
 import HospitalFinder from './components/HospitalFinder';
 import DiagnosisHistory from './components/DiagnosisHistory';
+import About from './components/About';
 import { Diagnosis } from './lib/supabase';
 import { analyzeSkinCondition } from './services/diagnosisService';
 
@@ -150,6 +151,9 @@ function App() {
           onSelectDiagnosis={handleSelectDiagnosis}
         />
       )}
+
+      {/* About section on the home page */}
+      <About onImageCapture={handleImageCapture} />
 
       <footer className="bg-white border-t border-gray-200 mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

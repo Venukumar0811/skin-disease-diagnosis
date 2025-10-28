@@ -12,8 +12,14 @@ A modern web application that uses deep learning to detect and diagnose skin con
 - **TensorFlow.js** - For running the CNN model in the browser
 
 ### Backend & Database
-- **Supabase** - For database and authentication
+- **Supabase** - Serverless backend service providing:
+  - Real-time PostgreSQL database
+  - Authentication and user management
+  - Row Level Security (RLS) policies
+  - Auto-generated REST and GraphQL APIs
 - **PostgreSQL** - The underlying database used with Supabase
+- **SQL** - For database migrations and queries
+- **Edge Functions** - Serverless functions (if needed) written in TypeScript
 
 ### Machine Learning
 - **TensorFlow** - For training the CNN model
@@ -145,9 +151,13 @@ Refer to `README_DEPLOY.md` for detailed deployment instructions and options.
 ├── src/
 │   ├── components/     # React components
 │   ├── lib/           # Utility functions
-│   └── services/      # API services
+│   │   └── supabase.ts # Supabase client configuration
+│   └── services/      # API and business logic services
+│       ├── diagnosisService.ts  # Diagnosis related operations
+│       └── hospitalService.ts   # Hospital finder operations
 ├── supabase/
-│   └── migrations/    # Database migrations
+│   └── migrations/    # SQL migrations for database schema
+│       └── 20251022173613_create_diagnoses_tables.sql  # Database schema
 └── train_medical_model.ipynb  # Model training notebook
 ```
 
